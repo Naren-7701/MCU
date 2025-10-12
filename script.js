@@ -85,6 +85,7 @@ $(document).ready(function () {
         1: "projects/FantasticFour.html",
         2: "projects/EyesofWakanda.html",
         3: "projects/MarvelZombies.html",
+        4: "projects/Wonderman.html",
       },
     },
     cannon: {
