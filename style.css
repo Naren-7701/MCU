@@ -243,7 +243,8 @@ body { margin: 0; padding: 0; color: #f5f5f7; background: #0e0b0d; font-family: 
 #subhead { display: block; margin-top: 18px; color: #c9ccd7; font-size: clamp(1rem, 2vw, 1.2rem); font-weight: 400; }
 .search-area { width: min(620px, 90%); margin: 0 auto 22px; text-align: center; }
 .eyebrow { color: #ff7881; font-size: .72rem; font-weight: 700; letter-spacing: .19em; text-transform: uppercase; }
-.intro-copy { max-width: 520px; margin: 10px auto 22px; color: #c9ccd7; line-height: 1.6; }
+.search-area .eyebrow { font-size: calc(.72rem + 5px); }
+.intro-copy { width: max-content; max-width: min(90vw, 900px); margin: 10px 0 22px; position: relative; left: 50%; transform: translateX(-50%); color: #c9ccd7; line-height: 1.6; }
 .search-area label { display: block; text-align: left; color: #e3e5eb; font-size: .8rem; font-weight: 700; margin-bottom: 8px; }
 #project-search { width: 100%; min-height: 54px; padding: 0 18px; border: 1px solid #704c52; border-radius: 12px; background: #1c1619; color: white; font: inherit; }
 #project-search::placeholder { color: #9da6b7; }
@@ -271,7 +272,7 @@ footer { position: static; padding: 24px; color: #abb3c1; background: #0e0b0d; b
 /* Accessible phase filters */
 .phase-filters { max-width: 1200px; margin: 24px auto 32px; padding: 0 24px; display: flex; flex-wrap: wrap; gap: 10px; align-items: center;  justify-content: center;}
 .phase-filters span { width: 100%; color: #c9cfda; font-weight: 700; margin-bottom: 4px;  text-align: center;}
-.phase-filters button { border: 1px solid #68383d; border-radius: 999px; background: #1c1619; color: #f5f5f7; padding: 10px 16px; font: inherit; font-weight: 700; cursor: pointer; }
+.phase-filters button { border: 1px solid #68383d; border-radius: 10px; background: #1c1619; color: #f5f5f7; padding: 10px 16px; font: inherit; font-weight: 700; cursor: pointer; }
 .phase-filters button:hover { border-color: #ff7881; }
 .phase-filters button[aria-pressed="true"] { background: #c51c30; border-color: #c51c30; color: #fff; }
 .phase-filters button:focus-visible { outline: 3px solid #ffc2c5; outline-offset: 3px; }

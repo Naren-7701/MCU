@@ -162,7 +162,7 @@ const PROJECT_RELEASES = {
     "June 9, 2021"
   ],
   "whatifs1.html": [
-    "Series",
+    "Animated series",
     "August 11, 2021"
   ],
   "hawkeye.html": [
@@ -190,7 +190,7 @@ const PROJECT_RELEASES = {
     "October 5, 2023"
   ],
   "whatifs2.html": [
-    "Series",
+    "Animated series",
     "December 22, 2023"
   ],
   "echo.html": [
@@ -202,7 +202,7 @@ const PROJECT_RELEASES = {
     "September 18, 2024"
   ],
   "whatifs3.html": [
-    "Series",
+    "Animated series",
     "December 22, 2024"
   ],
   "ironheart.html": [
@@ -210,11 +210,11 @@ const PROJECT_RELEASES = {
     "June 24, 2025"
   ],
   "eyesofwakanda.html": [
-    "Series",
+    "Animated series",
     "August 1, 2025"
   ],
   "marvelzombies.html": [
-    "Series",
+    "Animated series",
     "September 24, 2025"
   ],
   "wonderman.html": [
@@ -226,11 +226,11 @@ const PROJECT_RELEASES = {
     "January 6, 2015"
   ],
   "groots1.html": [
-    "Series",
+    "Animated series",
     "August 10, 2022"
   ],
   "groots2.html": [
-    "Series",
+    "Animated series",
     "September 6, 2023"
   ],
   "goghs.html": [
@@ -277,7 +277,7 @@ const PROJECT_RELEASES = {
   const meta = document.createElement('div'); meta.className = 'new-meta';
   const filename = decodeURIComponent(location.pathname.split('/').pop()).toLowerCase();
   const releaseInfo = PROJECT_RELEASES[filename];
-  if (releaseInfo) { [['Format', releaseInfo[0]], [releaseInfo[0] === 'Series' ? 'First episode' : releaseInfo[0] === 'Film collection' ? 'Release years' : 'Released', releaseInfo[1]]].forEach(([label, value]) => { const card = document.createElement('div'); const name = document.createElement('span'); const text = document.createElement('strong'); name.textContent = label; text.textContent = value; card.append(name, text); meta.appendChild(card); }); }
+  if (releaseInfo) { [['Format', releaseInfo[0].startsWith('Film') ? 'Movie' : releaseInfo[0]], [(releaseInfo[0] === 'Series' || releaseInfo[0] === 'Animated series') ? 'First episode' : releaseInfo[0] === 'Film collection' ? 'Release years' : 'Released', releaseInfo[1]]].forEach(([label, value]) => { const card = document.createElement('div'); const name = document.createElement('span'); const text = document.createElement('strong'); name.textContent = label; text.textContent = value; card.append(name, text); meta.appendChild(card); }); }
   const timeline = document.createElement('div'); const timelineLabel = document.createElement('span'); timelineLabel.textContent = releaseInfo && releaseInfo[0] === 'Film collection' ? 'Story setting · separate continuity' : 'MCU timeline';
   const timelineValue = document.createElement('strong'); if (filename === 'werewolf.html') timelineValue.textContent = 'Exact year unspecified'; else while (year.firstChild) timelineValue.appendChild(year.firstChild);
   timeline.append(timelineLabel, timelineValue); meta.append(timeline);

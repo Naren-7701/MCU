@@ -376,7 +376,7 @@ footer { position: static; background: transparent; color: #aeb7c6; border-top: 
 @media (max-width: 899px) { #container { padding: 0 18px 36px; } .project-nav span { display: none; } .heading { margin-top: 28px; } }
 /* New release guides */
 .new-guide { max-width: 1120px; margin: auto; padding: 72px 24px 64px; }
-.new-eyebrow { color: #ff7881; font-weight: 700; font-size: .75rem; letter-spacing: .16em; }
+.new-eyebrow { color: #ff7881; font-weight: 700; font-size: 1rem; line-height: 1.35; letter-spacing: .03em; }
 .new-guide h1 { font-family: Anton, sans-serif; font-size: clamp(2.8rem, 7vw, 5.5rem); line-height: 1.05; margin: 16px 0; max-width: 950px; }
 .new-lede { max-width: 650px; color: #c9cfda; font-size: 1.15rem; line-height: 1.6; }
 .new-meta { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; margin: 40px 0; }
@@ -438,3 +438,4 @@ h2.view, h2.view:hover { flex: 0 0 170px; width: 170px; min-height: 0; margin: 0
 @media (prefers-reduced-motion: reduce) { .new-panel .answer li a, .new-panel .answer2 li a { transition: none; } .new-panel .answer li a:hover, .new-panel .answer2 li a:hover { transform: none; } }
 .new-panel .answer:has(ul), .new-panel .answer2:has(ul) { display: block; width: 100%; margin: 0; }
 .new-panel .answer ul, .new-panel .answer2 ul { width: 100%; }
+.new-eyebrow, .new-meta span { text-transform: uppercase; font-size: 1.0625rem; }
