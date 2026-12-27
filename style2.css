@@ -426,3 +426,15 @@ h2.view, h2.view:hover { flex: 0 0 170px; width: 170px; min-height: 0; margin: 0
 .guide-trailer:hover { color: #fff; background: #e52b3c; transform: translateY(-2px); }
 .guide-trailer:focus-visible { outline: 3px solid #ffb2c5; outline-offset: 3px; }
 @media (prefers-reduced-motion: reduce) { .guide-trailer { transition: none; } .guide-trailer:hover { transform: none; } }
+/* Related-project navigation: prominent labels and clear link targets */
+.new-panel:has(> .answer ul), .new-panel:has(> .answer2 ul) { background: linear-gradient(135deg, #29171d, #171216 70%); border-color: #59303a; }
+.new-panel:has(> .answer ul) h2, .new-panel:has(> .answer2 ul) h2 { color: #ff9ba6; border-left: 4px solid #dc334b; padding-left: 12px; margin: 0 0 16px; font-size: .85rem; letter-spacing: .09em; text-transform: uppercase; }
+.new-panel .answer ul, .new-panel .answer2 ul { display: flex; flex-direction: row; flex-wrap: wrap; gap: 10px; margin: 0; padding: 0; list-style: none; }
+.new-panel .answer li, .new-panel .answer2 li { min-width: 0; max-width: 100%; list-style: none; }
+.new-panel .answer li a, .new-panel .answer2 li a { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 58px; box-sizing: border-box; padding: 14px 16px; border: 1px solid #643440; border-radius: 10px; background: #24191d; color: #fff; text-decoration: none; font-weight: 700; line-height: 1.35; transition: background-color .18s ease, border-color .18s ease, transform .18s ease; }
+.new-panel .answer li a::after, .new-panel .answer2 li a::after { content: "↗"; flex: 0 0 auto; color: #ff9ba6; font-size: 1.1rem; }
+.new-panel .answer li a:hover, .new-panel .answer2 li a:hover { color: #fff; background: #402029; border-color: #ff788b; transform: translateY(-2px); }
+.new-panel .answer li a:focus-visible, .new-panel .answer2 li a:focus-visible { outline: 3px solid #ffb2c5; outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) { .new-panel .answer li a, .new-panel .answer2 li a { transition: none; } .new-panel .answer li a:hover, .new-panel .answer2 li a:hover { transform: none; } }
+.new-panel .answer:has(ul), .new-panel .answer2:has(ul) { display: block; width: 100%; margin: 0; }
+.new-panel .answer ul, .new-panel .answer2 ul { width: 100%; }
