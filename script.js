@@ -86,6 +86,11 @@ $(document).ready(function () {
         2: "projects/EyesofWakanda.html",
         3: "projects/MarvelZombies.html",
         4: "projects/Wonderman.html",
+                5: "projects/DaredevilBornAgainSeason2.html",
+                6: "projects/PunisherOneLastKill.html",
+                7: "projects/SpiderManBrandNewDay.html",
+                8: "projects/AvengersDoomsday.html",
+                9: "projects/VisionQuest.html",
       },
     },
     cannon: {
@@ -98,6 +103,7 @@ $(document).ready(function () {
         5: "projects/AmazSpiderman12.html",
         6: "projects/Venom12.html",
         7: "X MEN_POSTER_DIAGRAM.pdf",
+                8: "projects/YourFriendlyNeighborhoodSpiderManSeason2.html",
       },
     },
   };
@@ -133,8 +139,6 @@ $(document).ready(function () {
       // Set up the event listener for the newly visible dropdown
       handleProjectSelection(phaseInfo.selector, phaseInfo.projects);
 
-      // Disable the phase selector and show the reset button
-      $(this).prop("disabled", true);
       $("#hidden2").fadeIn(400);
     }
   });
@@ -143,4 +147,31 @@ $(document).ready(function () {
   $("#rest").on("click", function () {
     location.reload();
   });
+// Searchable catalogue built from the existing phase data.
+  const searchArea = $('<div class="search-area"><p class="eyebrow">YOUR GUIDE TO THE SAGA</p><p class="intro-copy">Explore the stories, find their place in the timeline, and choose what to watch next.</p><label for="project-search">Search the collection</label><input id="project-search" type="search" placeholder="Try Iron Man or Loki" autocomplete="off"></div>');
+  $('.heading').after(searchArea);
+  const catalog = $('<section class="catalog" aria-labelledby="catalog-title"><div class="catalog-heading"><div><p class="eyebrow">THE COLLECTION</p><h2 id="catalog-title">Explore every story</h2></div><p id="result-count" role="status" aria-live="polite"></p></div><div id="project-grid" class="project-grid"></div><p id="empty-results" hidden>No projects found. Try another search or reset the phase.</p></section>');
+  $('footer').before(catalog);
+  const cards = [];
+  Object.entries(projectData).forEach(([phase, info]) => $(info.selector).find('option').each(function () { const url = info.projects[$(this).val()]; if (!url) return; const title = $(this).text().replace(/^[^A-Za-z0-9]+/, '').trim(); const card = $('<a class="project-card">').attr('href', url).attr('data-phase', phase).attr('data-title', title.toLowerCase()); card.append($('<span class="card-phase">').text(phase === 'cannon' ? 'OTHER STORIES' : 'PHASE ' + phase), $('<strong>').text(title), $('<span class="card-link">').text('Explore →')); $('#project-grid').append(card); cards.push(card[0]); }));
+  const filterCatalog = () => { const term = $('#project-search').val().trim().toLowerCase(); const phase = $('#phsel').val() || ''; let count = 0; cards.forEach(card => { const show = (!phase || card.dataset.phase === phase) && card.dataset.title.includes(term); card.hidden = !show; if (show) count++; }); $('#result-count').text(count + (count === 1 ? ' project' : ' projects')); $('#empty-results').prop('hidden', count !== 0); };
+  $('#project-search').on('input', filterCatalog);
+  $('#phsel').on('change', filterCatalog);
+  filterCatalog();
+  // Phase buttons make the searchable collection the primary navigation.
+  const filters = $('<div class="phase-filters" role="group" aria-label="Filter projects by phase"><span>Browse by phase</span></div>');
+  [['', 'All'], ['1', 'Phase 1'], ['2', 'Phase 2'], ['3', 'Phase 3'], ['4', 'Phase 4'], ['5', 'Phase 5'], ['6', 'Phase 6'], ['cannon', 'Other stories']].forEach(([value, label]) => {
+    const button = $('<button type="button"></button>').text(label).attr('aria-pressed', value === '' ? 'true' : 'false');
+    button.on('click', function () {
+      filters.find('button').attr('aria-pressed', 'false');
+      button.attr('aria-pressed', 'true');
+      $('#phsel').val(value);
+      filterCatalog();
+    });
+    filters.append(button);
+  });
+  searchArea.after(filters);
+  $('.contentdisp').hide();
+  $('#hidden2').hide();
+
 });
