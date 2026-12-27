@@ -153,14 +153,14 @@ $(document).ready(function () {
   const catalog = $('<section class="catalog" aria-labelledby="catalog-title"><div class="catalog-heading"><div><p class="eyebrow">THE COLLECTION</p><h2 id="catalog-title">Explore every story</h2></div><p id="result-count" role="status" aria-live="polite"></p></div><div id="project-grid" class="project-grid"></div><p id="empty-results" hidden>No projects found. Try another search or reset the phase.</p></section>');
   $('footer').before(catalog);
   const cards = [];
-  Object.entries(projectData).forEach(([phase, info]) => $(info.selector).find('option').each(function () { const url = info.projects[$(this).val()]; if (!url) return; const title = $(this).text().replace(/^[^A-Za-z0-9]+/, '').trim(); const card = $('<a class="project-card">').attr('href', url).attr('data-phase', phase).attr('data-title', title.toLowerCase()); card.append($('<span class="card-phase">').text(phase === 'cannon' ? 'OTHER STORIES' : 'PHASE ' + phase), $('<strong>').text(title), $('<span class="card-link">').text('Explore →')); $('#project-grid').append(card); cards.push(card[0]); }));
+  Object.entries(projectData).forEach(([phase, info]) => $(info.selector).find('option').each(function () { const url = info.projects[$(this).val()]; if (!url) return; const title = $(this).text().replace(/^[^A-Za-z0-9]+/, '').trim(); const card = $('<a class="project-card">').attr('href', url).attr('data-phase', phase).attr('data-title', title.toLowerCase()); card.append($('<span class="card-phase">').text(phase === 'cannon' ? 'CANON' : 'PHASE ' + phase), $('<strong>').text(title), $('<span class="card-link">').text('Explore →')); $('#project-grid').append(card); cards.push(card[0]); }));
   const filterCatalog = () => { const term = $('#project-search').val().trim().toLowerCase(); const phase = $('#phsel').val() || ''; let count = 0; cards.forEach(card => { const show = (!phase || card.dataset.phase === phase) && card.dataset.title.includes(term); card.hidden = !show; if (show) count++; }); $('#result-count').text(count + (count === 1 ? ' project' : ' projects')); $('#empty-results').prop('hidden', count !== 0); };
   $('#project-search').on('input', filterCatalog);
   $('#phsel').on('change', filterCatalog);
   filterCatalog();
   // Phase buttons make the searchable collection the primary navigation.
   const filters = $('<div class="phase-filters" role="group" aria-label="Filter projects by phase"><span>Browse by phase</span></div>');
-  [['', 'All'], ['1', 'Phase 1'], ['2', 'Phase 2'], ['3', 'Phase 3'], ['4', 'Phase 4'], ['5', 'Phase 5'], ['6', 'Phase 6'], ['cannon', 'Other stories']].forEach(([value, label]) => {
+  [['', 'All'], ['1', 'Phase 1'], ['2', 'Phase 2'], ['3', 'Phase 3'], ['4', 'Phase 4'], ['5', 'Phase 5'], ['6', 'Phase 6'], ['cannon', 'Canon']].forEach(([value, label]) => {
     const button = $('<button type="button"></button>').text(label).attr('aria-pressed', value === '' ? 'true' : 'false');
     button.on('click', function () {
       filters.find('button').attr('aria-pressed', 'false');
