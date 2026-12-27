@@ -410,3 +410,19 @@ h2.view:hover { transform: none; background: #1c1619; border-color: #4d3034; }
 h2.view, h2.view:hover { flex: 0 0 170px; width: 170px; min-height: 0; margin: 0; padding: 0; display: block; text-align: left; font-size: .72rem; line-height: 1.5; letter-spacing: .12em; color: #ff9299; background: transparent; border: 0; box-shadow: none; transform: none; cursor: default; }
 .content:has(h2.view), .content2:has(h2.view) { align-items: flex-start; gap: 18px; padding: 18px 0; margin: 0; border-bottom: 1px solid #4d3034; }
 @media (max-width: 899px) { #trabut, #poster { width: 100%; flex: 1 1 100%; } h2.view, h2.view:hover { flex: 1 1 100%; width: 100%; } .content:has(h2.view), .content2:has(h2.view) { gap: 6px; } #mcuyear { text-align: left; } }
+/* Shared guide actions */
+.guide-actions { display: flex; flex-wrap: wrap; gap: 12px; margin: -16px 0 40px; }
+.guide-chart { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; box-sizing: border-box; padding: 12px 22px; border: 1px solid #765856; border-radius: 999px; color: #fff; background: #1c1619; text-decoration: none; font-weight: 700; transition: transform .18s ease, border-color .18s ease; }
+.guide-chart::after { content: " ↗"; color: #ff7881; margin-left: 8px; }
+.guide-chart:hover { color: #fff; transform: translateY(-2px); border-color: #ff7881; }
+.guide-chart:focus-visible { outline: 3px solid #ffc2c5; outline-offset: 3px; }
+.plot-label { margin: 20px 0 8px; }
+.new-panel .answer, .new-panel .answer2 { color: #c9cfda; }
+.new-panel ul { padding-left: 20px; }
+@media (max-width: 600px) { .guide-actions { margin: -16px 0 30px; } .guide-actions > * { flex: 1 1 100%; } }
+@media (prefers-reduced-motion: reduce) { .guide-chart { transition: none; } .guide-chart:hover { color: #fff; transform: none; } }
+.guide-trailer { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; box-sizing: border-box; padding: 12px 22px; border: 1px solid #e23636; border-radius: 999px; background: #c9182b; color: #fff; text-decoration: none; font-weight: 700; transition: transform .18s ease, background-color .18s ease; }
+.guide-trailer::before { content: "▶"; font-size: .8em; margin-right: 10px; }
+.guide-trailer:hover { color: #fff; background: #e52b3c; transform: translateY(-2px); }
+.guide-trailer:focus-visible { outline: 3px solid #ffb2c5; outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) { .guide-trailer { transition: none; } .guide-trailer:hover { transform: none; } }
